@@ -157,7 +157,7 @@ ENGINE = InnoDB;
 CREATE TABLE IF NOT EXISTS `AMA`.`registro` (
   `jogador_id` INT NOT NULL,
   `ficha_id` INT NOT NULL,
-  `tipo-acesso` INT NOT NULL,
+  `tipo_acesso` INT NOT NULL,
   PRIMARY KEY (`jogador_id`, `ficha_id`),
   INDEX `fk_jogador_has_ficha_ficha1_idx` (`ficha_id` ASC) VISIBLE,
   INDEX `fk_jogador_has_ficha_jogador1_idx` (`jogador_id` ASC) VISIBLE,
@@ -176,8 +176,12 @@ ENGINE = InnoDB;
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
-SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
-";
+SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;";
+
+/*INSERT INTO `ama`.`casa` (`nome`) VALUES ('Copas');
+INSERT INTO `ama`.`casa` (`nome`) VALUES ('Chapeleiro');
+INSERT INTO `ama`.`casa` (`nome`) VALUES ('Gato');
+INSERT INTO `ama`.`casa` (`nome`) VALUES ('Coelho');*/
 
 if (mysqli_multi_query($conexao, $sql)) {
   do {
@@ -192,3 +196,4 @@ if (mysqli_multi_query($conexao, $sql)) {
 }
 header("Location: ../index.php");
 exit();
+?>
