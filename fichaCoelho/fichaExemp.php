@@ -19,7 +19,7 @@
     </button>
 
     <!-- Formulário principal da ficha -->
-    <form class="dados-ficha-impressao-area">
+    <form id="from-ficha" action="../crud/salvarFicha.php" method="POST" class="dados-ficha-impressao-area">
         <!-- Campo para inserir o nome do personagem -->
         <div class="campo-linha">
             <label for="nome">Nome:</label>
