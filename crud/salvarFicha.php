@@ -5,6 +5,14 @@ include('conectaBD.php');
 /*var_dump($_POST);
 exit(); 
 */
+
+if (!isset($_SESSION['idUsuario'])) {
+    echo "<script>alert('Você precisa estar logado para criar um personagem!'); window.location.href = '../login.php';</script>";
+    exit;
+}
+
+$id_jog = $_SESSION['idUsuario'];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $nome        = trim($_POST['nome'] ?? '');
@@ -32,8 +40,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $aulas = [];
     for ($i = 1; $i <= 3; $i++) {
-        if (!empty($_POST["aulas$i"]))
-            $aulas["aulas$i"] = $_POST["aulas$i"];
+        if (!empty($_POST["aula$i"]))
+            $aulas["aula$i"] = $_POST["aula$i"];
     }
 
     // Exemplo de Validação simples (Nome é obrigatório)
@@ -86,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sqlEquipamento->bind_param("si", $equipamentos, $id_per);
 
     if ($sqlEquipamento->execute()) {
-        $_SESSION['msg'] = "Cadastro da arma enviado com sucesso!";
+        $_SESSION['msg'] = "Cadastro da equipamento enviado com sucesso!";
     } else {
         $_SESSION['erro'] = "Ocorreu um erro ao cadastrar a arma: " . $sqlEquipamento->error;
         $sqlEquipamento->close();
@@ -95,45 +103,75 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sqlEquipamento->close();
 
     for ($i = 1; $i <= 10; $i++) {
-        $nomeHabi = " ";
+        // Só continua se a habilidade não estiver vazia
         if (!empty($habilidades["habilidade$i"])) {
             $nomeHabi = 'habilidade' . $i;
             $ativaHabi = $habilidades["habilidade$i"];
-        }
-        $sqlHabilidade = $conexao->prepare("INSERT INTO habilidade(nome, ativa, personagem_id) VALUES(?, ?, ?)");
-        $sqlHabilidade->bind_param("ssi", $nomeHabi, $ativaHabi, $id_per);
 
-        if ($sqlHabilidade->execute()) {
-            $_SESSION['msg'] = "Cadastro da arma enviado com sucesso!";
-        } else {
-            $_SESSION['erro'] = "Ocorreu um erro ao cadastrar a arma: " . $sqlHabilidade->error;
+            $sqlHabilidade = $conexao->prepare("INSERT INTO habilidade(nome, ativa, personagem_id) VALUES(?, ?, ?)");
+            $sqlHabilidade->bind_param("ssi", $nomeHabi, $ativaHabi, $id_per);
+
+            if ($sqlHabilidade->execute()) {
+                $_SESSION['msg'] = "Cadastro de habilidades enviado com sucesso!";
+            } else {
+                $_SESSION['erro'] = "Ocorreu um erro ao cadastrar a habilidade: " . $sqlHabilidade->error;
+                $sqlHabilidade->close();
+                exit;
+            }
+
             $sqlHabilidade->close();
-            exit;
         }
-
-        $sqlHabilidade->close();
     }
 
     for ($i = 1; $i <= 3; $i++) {
-        $nomeAula = " ";
-        $ativaAula = " ";
-        if (!empty($aulas["aula$i"])) {
+        if (!empty($aulas["aula$i"]) ) {
             $nomeAula = 'aula' . $i;
             $ativaAula = $aulas["aula$i"];
-        }
+
             $sqlAula = $conexao->prepare("INSERT INTO aula(nome, ativa, personagem_id) VALUES(?, ?, ?)");
             $sqlAula->bind_param("ssi", $nomeAula, $ativaAula, $id_per);
 
             if ($sqlAula->execute()) {
-                $_SESSION['msg'] = "Cadastro da arma enviado com sucesso!";
+                $_SESSION['msg'] = "Cadastro de aulas enviado com sucesso!";
             } else {
-                $_SESSION['erro'] = "Ocorreu um erro ao cadastrar a arma: " . $sqlAula->error;
+                $_SESSION['erro'] = "Ocorreu um erro ao cadastrar a aula: " . $sqlAula->error;
                 $sqlAula->close();
                 exit;
             }
-        
-        $sqlAula->close();
+
+            $sqlAula->close();
+        }
     }
+
+    $sqlFicha = $conexao->prepare("INSERT INTO ficha (personagem_id) VALUES(?)");
+
+    $sqlFicha->bind_param("i", $id_per);
+
+    if ($sqlFicha->execute()) {
+        $_SESSION['msg'] = "Cadastro da arma enviado com sucesso!";
+        $id_ficha = $conexao->insert_id;
+    } else {
+        $_SESSION['erro'] = "Ocorreu um erro ao cadastrar a arma: " . $sqlFicha->error;
+        $sqlFicha->close();
+        exit;
+    }
+    $sqlFicha->close();
+
+    $sqlRegistro = $conexao->prepare("INSERT INTO registro (jogador_id, ficha_id, tipo_acesso) VALUES(?, ?, ?)");
+    $tipo_acesso = 0;
+    $sqlRegistro->bind_param("iii", $id_jog, $id_ficha, $tipo_acesso);
+
+    if ($sqlRegistro->execute()) {
+        $_SESSION['msg'] = "Cadastro da arma enviado com sucesso!";
+    } else {
+        $_SESSION['erro'] = "Ocorreu um erro ao cadastrar a arma: " . $sqlRegistro->error;
+        $sqlRegistro->close();
+        exit;
+    }
+    $sqlRegistro->close();
+
+
+
     header("Location: ../fichas/fichas.php");
     exit();
 }
