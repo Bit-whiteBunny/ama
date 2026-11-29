@@ -5,6 +5,7 @@
     --font-family: 'Courier New', Courier, monospace;
 }
 
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -36,6 +37,7 @@ body {
     position: relative;
 }
 
+/* Botões - Estilo Desktop */
 #rolar {
     position: absolute;
     top: 20px;
@@ -185,6 +187,10 @@ body {
     line-height: 1.8;
     outline: none;
     resize: vertical;
+}
+
+.campo-textodesas *{
+   display: none;
 }
 
 .campo-texto2 textarea {

@@ -5,6 +5,7 @@
     --font-family: 'Courier New', Courier, monospace;
 }
 
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -188,6 +189,10 @@ body {
     resize: vertical;
 }
 
+.campo-textodesas *{
+   display: none;
+}
+
 .campo-texto2 textarea {
     width: 85%;
     background: transparent;
@@ -302,7 +307,6 @@ body {
     outline: none;
 }
 
-/* Estilização e posicionamento da silhueta decorativa do coelho */
 .icone-copas {
     position: absolute;
     bottom: 20px;
@@ -369,7 +373,7 @@ body {
         top: 105px;
         width: auto;
         height: 35px;
-        
+
     }
 
     #envio {

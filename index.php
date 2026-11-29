@@ -36,7 +36,7 @@ session_start();
     <p><a href="crudJogador/cadastro.php">Criar conta</a></p>
 
     <form action="crud/cria_bd.php" method="POST">
-        <button id="criaBD">Criar BD</button>
+        <button id="criaBD" >Criar BD</button>
     </form>
 </body>
 

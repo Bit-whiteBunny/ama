@@ -2,6 +2,8 @@
 session_start();
 include 'conecta.php';
 
+
+
 //cria BD
 $sql = "-- MySQL Workbench Forward Engineering
 
@@ -55,6 +57,8 @@ CREATE TABLE IF NOT EXISTS `AMA`.`personagem` (
   `attr_imaginario` VARCHAR(2) NULL,
   `attr_caos` VARCHAR(2) NULL,
   `attr_amor` VARCHAR(2) NULL,
+  `pe` VARCHAR(3) NULL,
+  `pv` VARCHAR(3) NULL,
   PRIMARY KEY (`id`),
   INDEX `fk_personagem_casa1_idx` (`casa_id` ASC) VISIBLE,
   CONSTRAINT `fk_personagem_casa1`
@@ -76,7 +80,7 @@ CREATE TABLE IF NOT EXISTS `AMA`.`ficha` (
   CONSTRAINT `fk_Ficha_Personagem1`
     FOREIGN KEY (`personagem_id`)
     REFERENCES `AMA`.`personagem` (`id`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
@@ -94,7 +98,7 @@ CREATE TABLE IF NOT EXISTS `AMA`.`habilidade` (
   CONSTRAINT `fk_habilidade_personagem1`
     FOREIGN KEY (`personagem_id`)
     REFERENCES `AMA`.`personagem` (`id`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
@@ -111,7 +115,7 @@ CREATE TABLE IF NOT EXISTS `AMA`.`equipamento` (
   CONSTRAINT `fk_equipamento_personagem1`
     FOREIGN KEY (`personagem_id`)
     REFERENCES `AMA`.`personagem` (`id`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
@@ -128,7 +132,7 @@ CREATE TABLE IF NOT EXISTS `AMA`.`arma` (
   CONSTRAINT `fk_arma_personagem1`
     FOREIGN KEY (`personagem_id`)
     REFERENCES `AMA`.`personagem` (`id`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
@@ -146,7 +150,7 @@ CREATE TABLE IF NOT EXISTS `AMA`.`aula` (
   CONSTRAINT `fk_aula_personagem1`
     FOREIGN KEY (`personagem_id`)
     REFERENCES `AMA`.`personagem` (`id`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
@@ -169,19 +173,16 @@ CREATE TABLE IF NOT EXISTS `AMA`.`registro` (
   CONSTRAINT `fk_jogador_has_ficha_ficha1`
     FOREIGN KEY (`ficha_id`)
     REFERENCES `AMA`.`ficha` (`id`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
-SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;";
+SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 
-/*INSERT INTO `ama`.`casa` (`nome`) VALUES ('Copas');
-INSERT INTO `ama`.`casa` (`nome`) VALUES ('Chapeleiro');
-INSERT INTO `ama`.`casa` (`nome`) VALUES ('Gato');
-INSERT INTO `ama`.`casa` (`nome`) VALUES ('Coelho');*/
+";
 
 if (mysqli_multi_query($conexao, $sql)) {
   do {
@@ -194,6 +195,5 @@ if (mysqli_multi_query($conexao, $sql)) {
 } else {
   $_SESSION['erro'] = "Erro ao criar BD: " . mysqli_error($conexao);
 }
-header("Location: ../index.php");
+header("Location: insere_bd.php");
 exit();
-?>

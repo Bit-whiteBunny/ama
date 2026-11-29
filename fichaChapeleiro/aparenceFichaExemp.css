@@ -19,23 +19,24 @@ body {
     overflow-x: auto;
     margin: 0;
     padding: 0;
-    background-color: #f8f9fa;
+    background-color: #F8F9FA;
     font-family: var(--font-family) !important;
     color: var(--text-color);
     display: flex;
     justify-content: center;
 }
 
-.dado {
-    width: 30px;
-    height: 30px;
+/* Container principal que simula o papel/ficha */
+.dados-ficha-impressao-area {
     background-color: var(--bg-color);
-    border: var(--line-color) solid 2px;
-    border-radius: 5px;
-    color: #f8f9fa;
-    text-align: center;
+    width: 650px;
+    min-width: 650px;
+    padding: 30px;
+    border-radius: 8px;
+    position: relative;
 }
 
+/* Botões - Estilo Desktop */
 #rolar {
     position: absolute;
     top: 20px;
@@ -104,7 +105,7 @@ body {
     cursor: pointer;
     background-color: var(--bg-color);
     border-radius: 5px;
-    color: #f8f9fa;
+    color: #F8F9FA;
 }
 
 #voltar {
@@ -126,14 +127,14 @@ body {
     text-decoration: none;
 }
 
-/* Container principal que simula o papel/ficha */
-.dados-ficha-impressao-area {
+.dado {
+    width: 30px;
+    height: 30px;
     background-color: var(--bg-color);
-    min-width: 650px;
-    width: 650px;
-    padding: 30px;
-    border-radius: 8px;
-    position: relative;
+    border: var(--line-color) solid 2px;
+    border-radius: 5px;
+    color: #F8F9FA;
+    text-align: center;
 }
 
 /* Estilização para agrupar rótulo e input em linha */
@@ -145,13 +146,11 @@ body {
     font-size: 0.95rem;
 }
 
-/* Espaçamento à direita do texto do label */
 .campo-linha label {
     white-space: nowrap;
     margin-right: 6px;
 }
 
-/* Estilização dos campos de texto com linha tracejada embaixo */
 .campo-linha input[type="text"] {
     flex: 1;
     background: transparent;
@@ -169,7 +168,6 @@ body {
     margin-bottom: 25px;
 }
 
-/* Rótulo dos campos de texto grande */
 .campo-texto label {
     display: block;
     font-weight: bold;
@@ -177,7 +175,6 @@ body {
     font-size: 0.95rem;
 }
 
-/* Caixa de texto multilinha (textarea) */
 .campo-texto textarea {
     width: 100%;
     background: transparent;
@@ -191,7 +188,10 @@ body {
     resize: vertical;
 }
 
-/* Caixa de texto multilinha (textarea) */
+.campo-textodesas *{
+   display: none;
+}
+
 .campo-texto2 textarea {
     width: 85%;
     background: transparent;
@@ -213,21 +213,18 @@ body {
     margin-bottom: 25px;
 }
 
-/* Título da seção de atributos ocupando toda a largura */
 .secao-atributos h3 {
     grid-column: 1 / -1;
     font-size: 1.1rem;
     margin-bottom: 5px;
 }
 
-/* Container que agrupa os ícones animados e seus inputs */
 .grupo-animacao {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-/* Linha individual contendo o ícone SVG e o input correspondente */
 .linha-icone {
     display: flex;
     align-items: center;
@@ -235,7 +232,6 @@ body {
     font-size: 1.2rem;
 }
 
-/* Input de texto ao lado do ícone SVG */
 .linha-icone input {
     width: 60px;
     background: transparent;
@@ -247,14 +243,12 @@ body {
     outline: none;
 }
 
-/* Coluna que organiza a lista de checkboxes */
 .coluna-checkbox {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-/* Item individual de checkbox com seu texto */
 .item-checkbox {
     display: flex;
     align-items: center;
@@ -263,7 +257,6 @@ body {
     font-weight: bold;
 }
 
-/* Customização visual do elemento input do tipo checkbox */
 .item-checkbox input[type="checkbox"] {
     appearance: none;
     width: 24px;
@@ -275,7 +268,6 @@ body {
     background: transparent;
 }
 
-/* Altera a cor de fundo do checkbox quando marcado */
 .item-checkbox input[type="checkbox"]:checked {
     background-color: var(--text-color);
 }
@@ -289,7 +281,6 @@ body {
     align-items: start;
 }
 
-/* Grupo de inputs para PV e PE */
 .grupo-pv-pe {
     display: flex;
     flex-direction: column;
@@ -298,14 +289,12 @@ body {
     font-size: 1.1rem;
 }
 
-/* Linha individual para cada status (PV ou PE) */
 .item-pv-pe {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-/* Input de texto para os valores de PV e PE */
 .item-pv-pe input {
     width: 70px;
     background: transparent;
@@ -327,15 +316,6 @@ body {
     pointer-events: none;
 }
 
-#printar {
-    position: absolute;
-    top: 140px;
-    right: 0;
-    margin: 10px;
-    border: var(--line-color) solid 1px;
-    cursor: pointer;
-    background-color: var(--bg-color);
-}
 
 @media (max-width: 700px) {
     body {

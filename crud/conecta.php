@@ -10,4 +10,3 @@ if (!$conexao) {
   die("Conexão falhou: " . mysqli_connect_error());
 }
 //echo "Conectado!"; //debug
-?>
