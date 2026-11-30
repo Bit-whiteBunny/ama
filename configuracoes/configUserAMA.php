@@ -69,7 +69,8 @@ while ($tupla = mysqli_fetch_assoc($resultado)) {
       e-mail</button>
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalSenha">Modificar
       senha</button>
-    <div id="excluir">
+    <div id="excluirOuSair">
+      <form action="sair.php"><button type="submit">Sair da conta</button></form>
       <form action="../crudJogador/excluir.php"><button type="submit">Excluir conta</button></form>
     </div>
   </div>
