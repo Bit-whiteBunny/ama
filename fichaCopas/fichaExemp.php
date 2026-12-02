@@ -53,10 +53,10 @@ include('../crud/sincronizarFicha.php')
 
             <!-- Coluna com checkboxes de status adicionais -->
             <div class="coluna-checkbox">
-                <label class="item-checkbox"><input type="checkbox" name="aula1" <?php echo (isset($aulasAtivas[1]) && $aulasAtivas[1] === 'on') ? 'checked' : ''; ?> <?php echo $readO; ?>> Retórica & Comando</label>
-                <label class="item-checkbox"><input type="checkbox" name="aula2" <?php echo (isset($aulasAtivas[2]) && $aulasAtivas[2] === 'on') ? 'checked' : ''; ?> <?php echo $readO; ?>> Estratégia de
+                <label class="item-checkbox"><input type="checkbox" name="aula1" <?php echo (isset($aAtivas['aula1']) && $aAtivas['aula1'] === 'on') ? 'checked' : ''; ?> <?php echo $readO; ?>> Retórica & Comando</label>
+                <label class="item-checkbox"><input type="checkbox" name="aula2" <?php echo (isset($aAtivas['aula2']) && $aAtivas['aula2'] === 'on') ? 'checked' : ''; ?> <?php echo $readO; ?>> Estratégia de
                     Tabuleiro Vivo</label>
-                <label class="item-checkbox"><input type="checkbox" name="aula3" <?php echo (isset($aulasAtivas[3]) && $aulasAtivas[3] === 'on') ? 'checked' : ''; ?> <?php echo $readO; ?>> Ofício de Cartas
+                <label class="item-checkbox"><input type="checkbox" name="aula3" <?php echo (isset($aAtivas['aula3']) && $aAtivas['aula3'] === 'on') ? 'checked' : ''; ?> <?php echo $readO; ?>> Ofício de Cartas
                     Encantadas</label>
             </div>
         </div>
@@ -95,6 +95,14 @@ include('../crud/sincronizarFicha.php')
         crossorigin="anonymous"></script>
     <script src="../jquery-4.0.0.min.js"></script>
     <script src="../jquery.drawsvg.min.js"></script>
+    <script>
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value >= 100) this.value = 99;
+                if (this.value < 0) this.value = 0;
+            });
+        });
+    </script>
     <script>
         // Inicializa a animação drawsvg para cada ícone com seu respectivo tempo de duração
         var cafeSVG = $('#in').drawsvg({

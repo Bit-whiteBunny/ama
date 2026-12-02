@@ -66,7 +66,7 @@ include('../crud/sincronizarFicha.php')
             <label for="equipamentos">Equipamentos e Itens Mágicos:</label>
             <textarea id="equipamentos" name="equipamentos" rows="2" <?php echo $readO; ?>><?php echo isset($dados['ed']) ? htmlspecialchars($dados['ed']) : ''; ?></textarea>
         </div>
-        
+
         <div class="campo-textodesas">
             <input type="text" name="casa" value="Coelho" readonly>
         </div>
@@ -91,6 +91,14 @@ include('../crud/sincronizarFicha.php')
         crossorigin="anonymous"></script>
     <script src="../jquery-4.0.0.min.js"></script>
     <script src="../jquery.drawsvg.min.js"></script>
+    <script>
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value >= 100) this.value = 99;
+                if (this.value < 0) this.value = 0;
+            });
+        });
+    </script>
     <script>
         // Inicializa a animação drawsvg para cada ícone com seu respectivo tempo de duração
         var cafeSVG = $('#in').drawsvg({

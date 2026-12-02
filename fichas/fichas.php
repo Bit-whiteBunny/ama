@@ -55,16 +55,6 @@ $fichas = mysqli_query($conexao, $sql);
             height: 25vh;
         }
 
-        #voltar {
-            position: absolute;
-            top: 20px;
-            left: 0;
-            margin: 10px;
-            border: none;
-            background-color: transparent;
-            cursor: pointer;
-        }
-
         #criar {
             line-height: 1.1;
             margin-top: 40px;
@@ -79,6 +69,16 @@ $fichas = mysqli_query($conexao, $sql);
             border: 1px solid #7854b4;
             outline: 4px solid #F8F9FB;
             color: #2d2d62;
+        }
+
+        #voltar {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            margin: 10px;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
         }
 
         #voltar .ivoltar {

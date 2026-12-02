@@ -6,6 +6,16 @@
 }
 
 
+/* Estilização e posicionamento da silhueta decorativa do coelho */
+.icone-coelho {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 90px;
+    height: auto;
+    pointer-events: none;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -51,7 +61,8 @@ body {
 .irolar,
 .ishare,
 .iprint,
-.isave {
+.isave,
+.iexclui {
     display: none;
 }
 
@@ -86,6 +97,17 @@ body {
 #envio {
     position: absolute;
     top: 200px;
+    right: 0;
+    margin: 10px;
+    border: var(--line-color) solid 1px;
+    background-color: transparent;
+    cursor: pointer;
+    background-color: var(--bg-color);
+
+}
+#exclui {
+    position: absolute;
+    top: 260px;
     right: 0;
     margin: 10px;
     border: var(--line-color) solid 1px;
@@ -307,15 +329,6 @@ body {
     outline: none;
 }
 
-/* Estilização e posicionamento da silhueta decorativa do coelho */
-.icone-coelho {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    width: 90px;
-    height: auto;
-    pointer-events: none;
-}
 
 
 @media (max-width: 700px) {
@@ -329,21 +342,24 @@ body {
     #rolar #ii,
     #compartilhar #is,
     #printar #iprint,
-    #envio #isave {
+    #envio #isave 
+    #exclui #iex{
         display: none;
     }
 
     #rolar .irolar,
     #compartilhar .ishare,
     #printar .iprint,
-    #envio .isave {
+    #envio .isave,
+    #exclui .iexclui {
         display: inline-block;
     }
 
     #rolar,
     #compartilhar,
     #printar,
-    #envio {
+    #envio,
+    #exclui {
         position: fixed;
         right: 15px;
         left: auto;
@@ -379,6 +395,11 @@ body {
 
     #envio {
         top: 150px;
+        width: auto;
+        height: 35px;
+    }
+    #exclui {
+        top: 195px;
         width: auto;
         height: 35px;
     }
