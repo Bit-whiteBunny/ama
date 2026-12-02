@@ -25,7 +25,7 @@ $sqlNomeCasa = 'SELECT
     c.nome AS nome_casa
 FROM 
     personagem p
-INNER JOIN casa c ON (p.casa_id = c.id);
+INNER JOIN casa c ON (p.casa_id = c.id)';
 $resul4 = mysqli_query($conexao, $sqlNomeCasa);
 ?>
 <!DOCTYPE html>

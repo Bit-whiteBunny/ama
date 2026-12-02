@@ -42,6 +42,20 @@
             </a>
             Fichas
         </button>
+        <button>
+            <a href="../dashboard/dastela.php"><svg id="in3" xmlns="http://www.w3.org/2000/svg"
+                    width="3em" height="3em" viewBox="0 0 32 32" fill="none"
+                    stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+             <!--        <path d="M0 0h32v32H0z" fill="none" /> -->
+                    <g fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 9h4m-4 7h12m-12 4h12m-12 4h4m-6 5h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2" />
+                        <circle cx="22" cy="9" r=".5" fill="currentColor" />
+                    </g>
+                </svg>
+            </a>
+            Relátorios
+        </button>
     </div>
     <img src="../imagens/arcaneMirrorAcademy.jpeg" alt="Brasão da Arcane Mirror Academy" id="brasao">
 
@@ -50,9 +64,11 @@
     <script>
         var livroSVG = $('#in').drawsvg({ duration: 1200 });
         var fichaSVG = $('#in2').drawsvg({ duration: 1200 });
+        var relatorioSVG = $('#in3').drawsvg({ duration: 1200 });
         
         livroSVG.drawsvg('animate');
         fichaSVG.drawsvg('animate');
+        relatorioSVG.drawsvg('animate');
     </script>
     <a href="../configuracoes/configUserAMA.php" id="config"><svg xmlns="http://www.w3.org/2000/svg" width="40px" height="40px" style="color: #2d2d62;"
             viewBox="0 0 36 36">
